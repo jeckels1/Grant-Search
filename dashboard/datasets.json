@@ -1,0 +1,57 @@
+{
+  "dash/meta": {
+    "title": "Titanium Cares Grant Dashboard"
+  },
+  "datasets/grants": {
+    "title": "Grant programs (tracker)",
+    "description": "Every program on the Grants tab of the Titanium Cares Grant Tracker.",
+    "link": "https://claude.ai/artifact/UeKBnhtKCQmYPRkJiFJo77",
+    "source": {
+      "kind": "call",
+      "connector": "Claude Docs",
+      "tool": "read",
+      "args": {
+        "ref": {
+          "object": "node",
+          "id": "2d3fd705-bd06"
+        },
+        "container": {
+          "kind": "project",
+          "id": "dfdc7888-5a53-4510-9193-4502b84ed5c2"
+        },
+        "engine": "workbook",
+        "payload": {
+          "kind": "readCells",
+          "sheet": "Grants",
+          "range": "A1:P300"
+        }
+      }
+    }
+  },
+  "datasets/stack": {
+    "title": "Funding stack (Profile tab)",
+    "description": "The project cost and sample funding stack on the tracker's Profile tab.",
+    "link": "https://claude.ai/artifact/UeKBnhtKCQmYPRkJiFJo77",
+    "source": {
+      "kind": "call",
+      "connector": "Claude Docs",
+      "tool": "read",
+      "args": {
+        "ref": {
+          "object": "node",
+          "id": "2d3fd705-bd06"
+        },
+        "container": {
+          "kind": "project",
+          "id": "dfdc7888-5a53-4510-9193-4502b84ed5c2"
+        },
+        "engine": "workbook",
+        "payload": {
+          "kind": "readCells",
+          "sheet": "Profile & how to use",
+          "range": "A4:B18"
+        }
+      }
+    }
+  }
+}
