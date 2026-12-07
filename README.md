@@ -27,6 +27,19 @@ The Pages dashboard does not read the Claude tracker live. To update it, edit `d
 
 ## How the pieces fit
 
-1. A daily 8 AM search runs the skill and adds or updates rows on the tracker's Grants tab.
-2. The dashboard reads the sheet when you open it. Nothing needs to be refreshed by hand.
-3. Only people who can open the tracker sheet see data on the dashboard, so share both together.
+1. **Daily search (7:43 AM Eastern, a scheduled Claude task).** It runs the skill, posts new finds in the Grant Search project, adds each new grant as a row on the tracker's Grants tab, and then refreshes `data/grants.json` here through a pull request that it merges to `main`.
+2. **Claude dashboard.** Reads the tracker sheet live every time it opens. Anything on the sheet shows up; nothing to refresh by hand.
+3. **GitHub Pages dashboard (`index.html`).** Reads `data/grants.json` only. It changes when that file changes on `main` (daily, when the search found something; otherwise it stays as is). Days left recount in the browser every day.
+4. **Still manual:** your own edits to stage, fit or amounts on the sheet reach the Claude dashboard at once, but reach the Pages dashboard only at the next daily run that writes the file. Funding stack numbers in `data/grants.json` are edited by hand.
+
+### Refreshing `data/grants.json` from the sheet
+
+Save the answer of a Claude Docs `readCells` call on the Grants tab (range `A1:P300`) to a file, then run:
+
+```
+python3 scripts/sheet_to_json.py grants-read.json data/grants.json
+```
+
+It rebuilds the `grants` list and the `updated` date and keeps `goal`, `stack` and `tracker` as they are.
+
+Only people who can open the tracker sheet see data on the Claude dashboard, so share both together.
