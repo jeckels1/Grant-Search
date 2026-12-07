@@ -1,0 +1,500 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.g-wrap{display:grid;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.g-head h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 var(--cds-gap-sm);text-wrap:balance}
+.g-lede{font-size:17px;line-height:1.5;margin:0;max-width:70ch;color:var(--color-fg)}
+.g-lede b{font-weight:600}
+.g-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--cds-gap-md)}
+.g-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.g-card h2,.g-sec h2{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs);color:var(--color-fg-muted)}
+.g-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(30px,3.4vw,40px);line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.g-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-xs);line-height:1.4}
+.g-urgent{border-color:var(--color-bad);box-shadow:inset 4px 0 0 var(--color-bad)}
+.g-urgent .g-days{color:var(--color-bad);font-weight:600}
+.g-sec h2{font-size:var(--cds-font-size-heading);color:var(--color-fg);margin-bottom:var(--cds-gap-xs)}
+.g-sec>p.g-note{margin:0 0 var(--cds-gap-md);color:var(--color-fg-muted);font-size:var(--cds-font-size-body)}
+.g-fig{position:relative;min-height:180px}
+.g-fig svg{display:block;width:100%;overflow:visible}
+.g-fig text{font-size:12px;fill:var(--color-fg);paint-order:stroke;stroke:var(--color-panel);stroke-width:4px}
+.g-fig .g-dl{fill:var(--color-fg-muted)}
+.g-fig .tick text{fill:var(--cds-text-secondary);stroke:none;font-size:12px}
+.g-fig .tick line,.g-fig .domain{stroke:var(--cds-chart-axis)}
+.g-fig .g-hit{cursor:pointer}
+.g-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:13px;line-height:1.4;max-width:260px;z-index:2}
+.g-tip small{display:block;color:var(--cds-text-secondary)}
+.g-chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:var(--cds-gap-md) 0 0;padding:0}
+.g-chips li{border:1px solid var(--color-border-line);border-radius:999px;padding:3px 10px;font-size:13px}
+.g-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--cds-gap-lg);align-items:start}
+.g-track{position:relative;height:84px;margin:28px 0 8px}
+.g-band{position:absolute;top:-22px;bottom:0;background:color-mix(in srgb,var(--color-ok) 14%,transparent);border-left:1px dashed var(--color-ok);border-right:1px dashed var(--color-ok)}
+.g-band span{position:absolute;top:2px;left:6px;font-size:12px;color:var(--color-fg-muted);white-space:nowrap}
+.g-bar{position:absolute;left:0;right:0;top:18px;height:44px;display:flex}
+.g-seg{height:100%;border-right:2px solid var(--color-panel)}
+.g-cost{position:absolute;top:10px;bottom:14px;border-left:2px solid var(--color-fg)}
+.g-cost span{position:absolute;bottom:-18px;transform:translateX(-50%);font-size:12px;white-space:nowrap}
+.g-scale{display:flex;justify-content:space-between;font-size:12px;color:var(--color-fg-muted)}
+.g-leg{list-style:none;padding:0;margin:var(--cds-gap-md) 0 0;display:grid;gap:6px}
+.g-leg li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.g-leg i{width:12px;height:12px;border-radius:3px}
+.g-leg b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.g-checks{margin:var(--cds-gap-md) 0 0;font-size:14px;color:var(--color-fg-muted)}
+.g-bad{color:var(--color-bad);font-weight:600}
+.g-alts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.g-alts li{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding-bottom:10px;border-bottom:1px solid var(--color-border-line);font-size:14px}
+.g-alts li:last-child{border-bottom:0}
+.g-alts span{color:var(--color-fg-muted);font-size:13px}
+.g-filters{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center;margin-bottom:var(--cds-gap-md)}
+.g-filters label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--color-fg-muted)}
+.g-filters .dash-select{min-height:36px;font-size:14px}
+.g-count{font-size:13px;color:var(--color-fg-muted);margin-left:auto}
+.g-scroll{overflow-x:auto}
+.g-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.g-tbl th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:13px;padding:8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.g-tbl td{padding:10px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.g-tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.g-tbl .g-prog{font-weight:600}
+.g-tbl .g-fun{color:var(--color-fg-muted);font-size:13px}
+.g-tbl details{margin-top:4px;font-size:13px}
+.g-tbl summary{cursor:pointer;color:var(--color-fg-muted)}
+.g-tbl details p{margin:6px 0 0;max-width:60ch}
+.g-tbl tr.g-hot td{background:color-mix(in srgb,var(--color-bad) 7%,transparent)}
+.g-pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap;border:1px solid var(--color-border-line)}
+.g-pill.High,.g-pill.Yes{background:color-mix(in srgb,var(--color-ok) 18%,transparent);border-color:transparent}
+.g-pill.Medium,.g-pill.Unclear{background:color-mix(in srgb,var(--color-warn) 20%,transparent);border-color:transparent}
+.g-pill.Low,.g-pill.No{color:var(--color-fg-muted)}
+.g-err{color:var(--color-bad);font-size:14px}
+@media (max-width:600px){.g-tbl thead{display:none}.g-tbl tr{display:grid;padding:10px 0;border-bottom:1px solid var(--color-border-line)}.g-tbl td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.g-tbl td.n{text-align:right}.g-tbl td::before{content:attr(data-l);color:var(--color-fg-muted);text-align:left;flex:none}.g-tbl td.g-pc{display:block;text-align:left}.g-tbl td.g-pc::before{content:none}.g-count{margin-left:0;width:100%}}
+</style>
+
+<div class="g-wrap">
+  <header class="g-head" id="overview">
+    <h1>Titanium Cares community center grants</h1>
+    <p class="g-lede">The next deadline is <b data-draw="lede-prog" class="dash-skeleton" data-source="summary" data-field="nextProgram" data-row="0">—</b>, due in <b data-draw="lede-days" class="dash-skeleton" data-source="summary" data-field="nextDays" data-row="0">—</b>. <span data-draw="lede-high" class="dash-skeleton" data-source="summary" data-field="high" data-row="0">—</span> high-fit programs lead the list, and the planned funding stack reaches <span data-draw="lede-plan" class="dash-skeleton" data-source="stackSummary" data-field="raised" data-row="0">—</span> against the $200K to $500K goal.</p>
+  </header>
+
+  <section class="g-kpis" id="kpis">
+    <div class="g-card" id="kpi-next">
+      <h2>Next deadline</h2>
+      <div class="g-big dash-skeleton" data-draw="k-next-date" data-source="summary" data-field="nextDate" data-row="0">—</div>
+      <div class="g-sub"><span data-draw="k-next-prog" data-source="summary" data-field="nextProgram" data-row="0">—</span>, <span class="g-days" data-draw="k-next-days" data-source="summary" data-field="nextDays" data-row="0">—</span></div>
+    </div>
+    <div class="g-card" id="kpi-active">
+      <h2>Programs in play</h2>
+      <div class="g-big dash-skeleton" data-draw="k-active" data-source="summary" data-field="active" data-row="0">—</div>
+      <div class="g-sub"><span data-draw="k-high" data-source="summary" data-field="high" data-row="0">—</span> high fit, of <span data-draw="k-total" data-source="summary" data-field="total" data-row="0">—</span> tracked (closed programs excluded)</div>
+    </div>
+    <div class="g-card" id="kpi-cons">
+      <h2>Fund construction</h2>
+      <div class="g-big dash-skeleton" data-draw="k-cons" data-source="summary" data-field="construction" data-row="0">—</div>
+      <div class="g-sub">open or upcoming programs that pay for building or renovation</div>
+    </div>
+    <div class="g-card" id="kpi-stack">
+      <h2>Planned funding stack</h2>
+      <div class="g-big dash-skeleton" data-draw="k-raised" data-source="stackSummary" data-field="raised" data-row="0">—</div>
+      <div class="g-sub">for a <span data-draw="k-cost" data-source="stackSummary" data-field="cost" data-row="0">—</span> project. Goal $200K to $500K</div>
+    </div>
+  </section>
+
+  <section class="g-card g-sec" id="timeline">
+    <h2>Deadlines ahead</h2>
+    <p class="g-note">Dated deadlines from today forward. Red marks anything due within three weeks. Dates the tracker marks as estimates come from last year's cycle.</p>
+    <div class="g-fig dash-skeleton" data-draw="timeline" data-source="grants"></div>
+    <ul class="g-chips" data-draw="rolling" data-source="grants"></ul>
+  </section>
+
+  <div class="g-two">
+    <section class="g-card g-sec" id="stack">
+      <h2>Funding stack toward the goal</h2>
+      <p class="g-note">The sample stack from the tracker's Profile tab. Edit the amounts there and this updates.</p>
+      <div class="dash-skeleton" data-draw="stack" data-source="stack stackSummary" style="min-height:150px"></div>
+      <p class="g-checks">Gap to project cost: <b data-draw="st-gap" data-source="stackSummary" data-field="gap" data-row="0">—</b>. Federal share: <b data-draw="st-fed" data-source="stackSummary" data-field="federalShare" data-row="0">—</b> (SCRC caps all federal money at 80% of project cost).</p>
+    </section>
+    <section class="g-card g-sec" id="alternatives">
+      <h2>Other pieces that pay for construction</h2>
+      <p class="g-note">High and medium fit programs that fund building work, to swap into or add to the stack.</p>
+      <ul class="g-alts dash-skeleton" data-draw="alts" data-source="grants" style="min-height:150px"></ul>
+    </section>
+  </div>
+
+  <section class="g-card g-sec" id="programs">
+    <h2>All programs, ranked by fit</h2>
+    <div class="g-filters">
+      <label>Fit <select id="f-fit" class="dash-select" data-k="fit"><option value="">All</option><option>High</option><option>Medium</option><option>Low</option></select></label>
+      <label>Type <select id="f-type" class="dash-select" data-k="type" data-draw="type-opts" data-source="grants"></select></label>
+      <label>Construction <select id="f-cons" class="dash-select" data-k="cons"><option value="">Any</option><option>Yes</option><option>Unclear</option><option>No</option></select></label>
+      <label>Sort <select id="f-sort" class="dash-select" data-k="sort"><option value="rank">Rank</option><option value="deadline">Deadline</option></select></label>
+      <label><input type="checkbox" id="f-closed" checked> Hide closed programs</label>
+      <span class="g-count" data-draw="shown-count" data-source="grants">—</span>
+    </div>
+    <div class="g-scroll">
+      <table class="g-tbl" data-source="grants" data-row-key="Rank">
+        <thead><tr>
+          <th data-field="Rank">#</th>
+          <th data-field="Program">Program</th>
+          <th data-field="Fit">Fit</th>
+          <th data-field="Funder status">Status</th>
+          <th data-field="Next deadline">Deadline</th>
+          <th data-field="Days left">Days left</th>
+          <th data-field="Amount">Amount</th>
+          <th data-source="grantsView" data-field="construction">Construction</th>
+          <th data-field="Type">Type</th>
+          <th data-field="Link">Link</th>
+        </tr></thead>
+        <tbody data-draw="tbl"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+dash.loader('grants', {
+  description: 'Reads the Grants tab of the tracker; its first row names the columns.',
+  fn: ({answer, read}) => read.sheet(answer)
+});
+dash.loader('stack', {
+  description: 'Reads the Profile tab as label and amount pairs; rows between the Source header and Total raised are the stack.',
+  fn: ({answer}) => {
+    const v = (answer && answer.value) || answer;
+    if (!v || !v.rows) throw new Error((v && v.error && (v.error.message || v.error)) || 'The Profile tab answered with no rows.');
+    const num = (x) => x == null || x === '' ? null : typeof x === 'number' ? x : typeof x === 'object' ? num(x.number != null ? x.number : x.value) : (isNaN(+x) ? null : +x);
+    const out = [];
+    let inSrc = false;
+    for (const k of Object.keys(v.rows).sort((a, b) => a - b)) {
+      const [a, b] = v.rows[k] || [];
+      if (typeof a !== 'string' || !a.trim()) continue;
+      if (a.trim() === 'Source') { inSrc = true; continue; }
+      if (/^total raised/i.test(a)) inSrc = false;
+      out.push({label: a.trim(), amount: num(b), kind: inSrc ? 'source' : 'summary'});
+    }
+    return {columns: ['label', 'amount', 'kind'], rows: out};
+  }
+});
+dash.calc('grantsView', {
+  inputs: ['grants'],
+  title: 'Construction eligibility',
+  description: 'Yes when the Construction OK? cell starts with Yes; No when it starts with No or Was; otherwise Unclear.',
+  fn: (grants) => grants.filter((g) => g.Funder).map((g) => {
+    const s = String(g['Construction OK?'] || '').trim().toLowerCase();
+    return {Rank: g.Rank, construction: s.startsWith('yes') ? 'Yes' : (s.startsWith('no') || s.startsWith('was')) ? 'No' : 'Unclear'};
+  })
+});
+dash.calc('summary', {
+  inputs: ['grants'],
+  title: 'Pipeline summary',
+  description: 'Programs not closed permanently, how many are high fit or fund construction, and the nearest deadline from today.',
+  fn: (grants) => {
+    const all = grants.filter((g) => g.Funder);
+    const live = all.filter((g) => g['Funder status'] !== 'Closed permanently');
+    const days = (g) => g['Days left'] === '' || g['Days left'] == null ? null : +g['Days left'];
+    const up = live.filter((g) => days(g) != null && days(g) >= 0).sort((a, b) => days(a) - days(b));
+    const n = up[0] || {};
+    const dd = n['Next deadline'];
+    return [{
+      total: all.length,
+      active: live.length,
+      high: live.filter((g) => g.Fit === 'High').length,
+      construction: live.filter((g) => String(g['Construction OK?'] || '').trim().toLowerCase().startsWith('yes')).length,
+      nextProgram: n.Program || null,
+      nextFunder: n.Funder || null,
+      nextDate: dd && typeof dd === 'object' ? dd.date : (dd || null),
+      nextDays: up.length ? days(n) : null
+    }];
+  }
+});
+dash.calc('stackSummary', {
+  inputs: ['stack'],
+  title: 'Funding stack totals',
+  description: 'Project cost, total raised, gap and federal share as the Profile tab works them out.',
+  fn: (stack) => {
+    const f = (p) => { const r = stack.find((x) => String(x.label).toLowerCase().startsWith(p)); return r ? r.amount : null; };
+    const srcs = stack.filter((r) => r.kind === 'source');
+    const cost = f('project cost');
+    const raised = f('total raised') != null ? f('total raised') : srcs.reduce((s, r) => s + (r.amount || 0), 0);
+    const gap = f('gap') != null ? f('gap') : (cost != null ? cost - raised : null);
+    return [{cost, raised, gap, federalShare: f('federal share'), sources: srcs.length}];
+  }
+});
+</script>
+
+<script>
+{
+const LO = 200000, HI = 500000, CAP = 0.8, URGENT = 21;
+const money = (v) => v == null || isNaN(v) ? '—' : Math.abs(v) >= 1e6 ? '$' + d3.format('.2~f')(v / 1e6) + 'M' : Math.abs(v) >= 1e3 ? '$' + d3.format('.3~r')(v / 1e3) + 'K' : '$' + d3.format(',')(v);
+const pd = d3.utcParse('%Y-%m-%d');
+const fdate = d3.utcFormat('%b %-d, %Y');
+const fshort = d3.utcFormat('%b %-d');
+const dateOf = (v) => { const s = v && typeof v === 'object' ? (v.date || v.value) : v; return typeof s === 'string' ? pd(s.slice(0, 10)) : null; };
+const daysOf = (v) => v === '' || v == null || isNaN(+v) ? null : +v;
+const dayWord = (n) => n == null ? '—' : n === 0 ? 'today' : n === 1 ? '1 day' : n + ' days';
+const todayU = () => { const n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); };
+const consOf = (t) => { const s = String(t || '').trim().toLowerCase(); return s.startsWith('yes') ? 'Yes' : (s.startsWith('no') || s.startsWith('was')) ? 'No' : 'Unclear'; };
+const enc = (s) => String(s).replace(/[%&=]/g, (c) => encodeURIComponent(c));
+const safeUrl = (u) => typeof u === 'string' && /^https?:\/\//i.test(u) ? u : null;
+const st = {fit: '', type: '', cons: '', sort: 'rank', hideClosed: true};
+
+const one = (id, el, get) => {
+  const d = dash.data(id);
+  if (d.status === 'loading') { el.textContent = '—'; return; }
+  el.classList.remove('dash-skeleton');
+  const r = d.status === 'ok' && Array.isArray(d.data) ? d.data[0] : null;
+  const t = r ? get(r) : null;
+  el.textContent = t == null || t === '' ? '—' : String(t);
+};
+
+dash.draw('lede-prog', (el) => one('summary', el, (r) => r.nextProgram));
+dash.draw('lede-days', (el) => one('summary', el, (r) => r.nextDays == null ? null : dayWord(r.nextDays)));
+dash.draw('lede-high', (el) => one('summary', el, (r) => r.high));
+dash.draw('lede-plan', (el) => one('stackSummary', el, (r) => money(r.raised)));
+dash.draw('k-next-date', (el) => one('summary', el, (r) => r.nextDate ? fdate(dateOf(r.nextDate)) : 'None set'));
+dash.draw('k-next-prog', (el) => one('summary', el, (r) => r.nextProgram));
+dash.draw('k-next-days', (el) => one('summary', el, (r) => r.nextDays == null ? null : (r.nextDays === 0 ? 'due today' : 'in ' + dayWord(r.nextDays))));
+dash.onData(() => {
+  const d = dash.data('summary');
+  const r = d.status === 'ok' && d.data ? d.data[0] : null;
+  for (const el of document.querySelectorAll('#kpi-next')) el.classList.toggle('g-urgent', !!(r && r.nextDays != null && r.nextDays <= URGENT));
+});
+dash.draw('k-active', (el) => one('summary', el, (r) => r.active));
+dash.draw('k-high', (el) => one('summary', el, (r) => r.high));
+dash.draw('k-total', (el) => one('summary', el, (r) => r.total));
+dash.draw('k-cons', (el) => one('summary', el, (r) => r.construction));
+dash.draw('k-raised', (el) => one('stackSummary', el, (r) => money(r.raised)));
+dash.draw('k-cost', (el) => one('stackSummary', el, (r) => money(r.cost)));
+dash.draw('st-gap', (el) => one('stackSummary', el, (r) => money(r.gap)));
+dash.draw('st-fed', (el) => {
+  one('stackSummary', el, (r) => r.federalShare == null ? null : d3.format('.0%')(r.federalShare));
+  const d = dash.data('stackSummary');
+  const r = d.status === 'ok' && d.data ? d.data[0] : null;
+  el.classList.toggle('g-bad', !!(r && r.federalShare > CAP + 1e-9));
+});
+
+const failed = (el, d, msg) => {
+  el.replaceChildren();
+  el.classList.toggle('dash-skeleton', d.status === 'loading');
+  if (d.status === 'error') { const p = document.createElement('p'); p.className = 'g-err'; p.textContent = msg; el.append(p); }
+};
+
+dash.draw('timeline', (el) => {
+  const d = dash.data('grants');
+  if (d.status !== 'ok') return failed(el, d, 'The tracker could not be read, so deadlines are not shown.');
+  el.classList.remove('dash-skeleton');
+  el.replaceChildren();
+  const t0 = todayU();
+  const pts = d.data.filter((g) => g.Funder && g['Funder status'] !== 'Closed permanently')
+    .map((g) => ({g, dt: dateOf(g['Next deadline'])})).filter((p) => p.dt && p.dt >= t0).sort((a, b) => a.dt - b.dt);
+  if (!pts.length) { const p = document.createElement('p'); p.className = 'g-note'; p.textContent = 'No dated deadlines ahead.'; el.append(p); return; }
+  const W = el.clientWidth || 640, narrow = W < 520;
+  const end = d3.utcMonth.ceil(d3.utcDay.offset(d3.max([pts[pts.length - 1].dt, d3.utcDay.offset(t0, 60)]), 1));
+  const x = d3.scaleUtc().domain([t0, end]).range([14, W - 14]);
+  const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Timeline of ' + pts.length + ' upcoming grant deadlines');
+  const lab = svg.append('g');
+  const laneH = 36, lanes = [];
+  const placed = pts.map((p) => {
+    const days = daysOf(p.g['Days left']);
+    const name = narrow && p.g.Program.length > 26 ? p.g.Program.slice(0, 24) + '…' : p.g.Program;
+    const g = lab.append('g').attr('class', 'g-hit');
+    const t1 = g.append('text').attr('font-weight', 600).text(name);
+    const t2 = g.append('text').attr('class', 'g-dl').attr('dy', 15).text(fshort(p.dt) + ' · ' + dayWord(days));
+    const w = Math.max(t1.node().getComputedTextLength(), t2.node().getComputedTextLength());
+    const px = x(p.dt);
+    const right = px + w + 6 <= W;
+    const box = right ? [px - 4, px + w + 4] : [px - w - 4, px + 4];
+    let lane = lanes.findIndex((e) => e < box[0]);
+    if (lane < 0) { lane = lanes.length; lanes.push(0); }
+    lanes[lane] = box[1] + 8;
+    g.selectAll('text').attr('text-anchor', right ? 'start' : 'end').attr('x', right ? px + 6 : px - 6);
+    if (days != null && days <= URGENT) t1.style('fill', 'var(--color-bad)');
+    return {p, g, px, lane, days};
+  });
+  const axisY = 12 + lanes.length * laneH + 10;
+  const H = axisY + 34;
+  svg.attr('height', H).attr('viewBox', '0 0 ' + W + ' ' + H);
+  placed.forEach((q) => {
+    const ly = axisY - 26 - q.lane * laneH;
+    q.g.attr('transform', 'translate(0,' + ly + ')');
+    svg.insert('line', 'g').attr('x1', q.px).attr('x2', q.px).attr('y1', ly + 4 - 14).attr('y2', axisY)
+      .style('stroke', q.days != null && q.days <= URGENT ? 'var(--color-bad)' : 'var(--cds-chart-grid)');
+  });
+  const ax = svg.append('g').attr('transform', 'translate(0,' + axisY + ')')
+    .call(d3.axisBottom(x).ticks(d3.utcMonth.every(narrow ? 2 : 1)).tickSizeOuter(0)
+      .tickFormat((t) => t.getUTCMonth() === 0 ? d3.utcFormat('%b %Y')(t) : d3.utcFormat('%b')(t)));
+  ax.selectAll('.tick text').style('font-size', '12px');
+  svg.append('line').attr('x1', x(t0)).attr('x2', x(t0)).attr('y1', 0).attr('y2', axisY).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
+  const dots = svg.append('g');
+  const tip = document.createElement('div');
+  tip.className = 'g-tip'; tip.hidden = true; el.append(tip);
+  const show = (q, ev) => {
+    tip.replaceChildren();
+    const b = document.createElement('b'); b.textContent = q.p.g.Program;
+    const s1 = document.createElement('small'); s1.textContent = q.p.g.Funder;
+    const s2 = document.createElement('small'); s2.textContent = fdate(q.p.dt) + ' · ' + q.p.g['Funder status'] + ' · ' + q.p.g.Fit + ' fit';
+    const s3 = document.createElement('small'); s3.textContent = q.p.g.Amount || '';
+    tip.append(b, s1, s2, s3); tip.hidden = false;
+    const r = el.getBoundingClientRect();
+    const tx = Math.min(Math.max(0, ev.clientX - r.left + 12), Math.max(0, r.width - 270));
+    tip.style.left = tx + 'px'; tip.style.top = Math.max(0, ev.clientY - r.top - 70) + 'px';
+  };
+  placed.forEach((q) => {
+    const hot = q.days != null && q.days <= URGENT;
+    const c = dots.append('circle').attr('class', 'g-hit').attr('cx', q.px).attr('cy', axisY).attr('r', hot ? 7 : 5)
+      .style('fill', hot ? 'var(--color-bad)' : dash.colors[0]).style('stroke', 'var(--color-panel)').style('stroke-width', 2);
+    for (const n of [c.node(), q.g.node()]) {
+      n.addEventListener('pointerenter', (ev) => show(q, ev));
+      n.addEventListener('pointermove', (ev) => show(q, ev));
+      n.addEventListener('pointerleave', () => { tip.hidden = true; });
+    }
+  });
+});
+
+dash.draw('rolling', (ul) => {
+  const d = dash.data('grants');
+  ul.replaceChildren();
+  if (d.status !== 'ok') return;
+  const rows = d.data.filter((g) => g.Funder && g['Funder status'] !== 'Closed permanently' && !dateOf(g['Next deadline']));
+  if (!rows.length) return;
+  const head = document.createElement('li');
+  head.style.border = '0'; head.style.paddingLeft = '0'; head.style.color = 'var(--color-fg-muted)';
+  head.textContent = 'No fixed date (' + rows.length + '):';
+  ul.append(head);
+  for (const g of rows) {
+    const li = document.createElement('li');
+    li.textContent = g.Program + (g['Funder status'] === 'Rolling' ? ' · rolling' : ' · date TBD');
+    ul.append(li);
+  }
+});
+
+dash.draw('stack', (el) => {
+  const d = dash.data('stack'), s = dash.data('stackSummary');
+  if (d.status !== 'ok' || s.status !== 'ok') return failed(el, d.status !== 'ok' ? d : s, 'The Profile tab could not be read, so the stack is not shown.');
+  el.classList.remove('dash-skeleton');
+  el.replaceChildren();
+  const sum = s.data[0] || {};
+  const srcs = d.data.filter((r) => r.kind === 'source' && r.amount > 0);
+  const max = Math.max(HI, sum.cost || 0, sum.raised || 0) * 1.08;
+  const pct = (v) => (100 * v / max) + '%';
+  const track = document.createElement('div'); track.className = 'g-track';
+  const band = document.createElement('div'); band.className = 'g-band';
+  band.style.left = pct(LO); band.style.width = pct(HI - LO);
+  const bl = document.createElement('span'); bl.textContent = 'Goal ' + money(LO) + ' to ' + money(HI); band.append(bl);
+  const bar = document.createElement('div'); bar.className = 'g-bar';
+  bar.setAttribute('role', 'img');
+  bar.setAttribute('aria-label', 'Stack of ' + srcs.length + ' sources totalling ' + money(sum.raised));
+  srcs.forEach((r, i) => {
+    const seg = document.createElement('div'); seg.className = 'g-seg';
+    seg.style.width = pct(r.amount); seg.style.background = dash.colors[i % dash.colors.length];
+    bar.append(seg);
+  });
+  track.append(band, bar);
+  if (sum.cost) {
+    const c = document.createElement('div'); c.className = 'g-cost'; c.style.left = pct(sum.cost);
+    const cl = document.createElement('span'); cl.textContent = 'Project cost ' + money(sum.cost); c.append(cl);
+    track.append(c);
+  }
+  const scale = document.createElement('div'); scale.className = 'g-scale';
+  for (const v of [0, max / 2, max]) { const t = document.createElement('span'); t.textContent = money(Math.round(v / 10000) * 10000); scale.append(t); }
+  const leg = document.createElement('ul'); leg.className = 'g-leg';
+  srcs.forEach((r, i) => {
+    const li = document.createElement('li');
+    const sw = document.createElement('i'); sw.style.background = dash.colors[i % dash.colors.length];
+    const nm = document.createElement('span'); nm.textContent = r.label;
+    const am = document.createElement('b'); am.textContent = money(r.amount);
+    am.dataset.source = 'stack'; am.dataset.field = 'amount'; am.dataset.where = 'label=' + enc(r.label);
+    li.append(sw, nm, am); leg.append(li);
+  });
+  el.append(track, scale, leg);
+});
+
+dash.draw('alts', (ul) => {
+  const d = dash.data('grants');
+  if (d.status !== 'ok') return failed(ul, d, 'The tracker could not be read.');
+  ul.classList.remove('dash-skeleton');
+  ul.replaceChildren();
+  const rows = d.data.filter((g) => g.Funder && g['Funder status'] !== 'Closed permanently' && g.Fit !== 'Low' && consOf(g['Construction OK?']) === 'Yes');
+  for (const g of rows) {
+    const li = document.createElement('li');
+    const b = document.createElement('b'); b.textContent = g.Program + ' (' + g.Funder.replace(/\s*\(.*\)$/, '') + ')';
+    const a = document.createElement('span'); a.textContent = g.Amount;
+    a.dataset.source = 'grants'; a.dataset.field = 'Amount'; a.dataset.where = 'Rank=' + enc(g.Rank);
+    const w = document.createElement('span'); w.textContent = 'Applicant: ' + g['Who applies'] + '. Match: ' + g['Match / cost share'];
+    li.append(b, a, w); ul.append(li);
+  }
+  if (!rows.length) { const li = document.createElement('li'); li.textContent = 'None right now.'; ul.append(li); }
+});
+
+const filtered = () => {
+  const d = dash.data('grants');
+  if (d.status !== 'ok') return null;
+  let rows = d.data.filter((g) => g.Funder);
+  const total = rows.length;
+  if (st.hideClosed) rows = rows.filter((g) => g['Funder status'] !== 'Closed permanently');
+  if (st.fit) rows = rows.filter((g) => g.Fit === st.fit);
+  if (st.type) rows = rows.filter((g) => g.Type === st.type);
+  if (st.cons) rows = rows.filter((g) => consOf(g['Construction OK?']) === st.cons);
+  if (st.sort === 'deadline') {
+    const k = (g) => { const t = dateOf(g['Next deadline']); return t ? +t : Infinity; };
+    rows = rows.slice().sort((a, b) => k(a) - k(b) || a.Rank - b.Rank);
+  } else rows = rows.slice().sort((a, b) => a.Rank - b.Rank);
+  return {rows, total};
+};
+
+dash.draw('type-opts', (sel) => {
+  const d = dash.data('grants');
+  const types = d.status === 'ok' ? [...new Set(d.data.filter((g) => g.Type).map((g) => g.Type))].sort() : [];
+  sel.replaceChildren(new Option('All', ''), ...types.map((t) => new Option(t)));
+  sel.value = types.includes(st.type) ? st.type : '';
+});
+
+dash.draw('shown-count', (el) => {
+  const f = filtered();
+  el.textContent = f ? 'Showing ' + f.rows.length + ' of ' + f.total : '—';
+});
+
+const COLS = ['#', 'Program', 'Fit', 'Status', 'Deadline', 'Days left', 'Amount', 'Construction', 'Type', 'Link'];
+dash.draw('tbl', (tb) => {
+  tb.replaceChildren();
+  const d = dash.data('grants');
+  if (d.status !== 'ok') {
+    if (d.status === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 10; td.className = 'g-err'; td.textContent = 'The tracker could not be read.'; }
+    return;
+  }
+  const f = filtered();
+  if (!f.rows.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 10; td.textContent = 'No programs match these filters.'; return; }
+  for (const g of f.rows) {
+    const tr = tb.insertRow();
+    tr.dataset.key = enc(g.Rank);
+    const days = daysOf(g['Days left']);
+    if (days != null && days >= 0 && days <= URGENT) tr.className = 'g-hot';
+    const cell = (i, cls) => { const td = tr.insertCell(); td.dataset.l = COLS[i]; if (cls) td.className = cls; return td; };
+    cell(0, 'n').textContent = g.Rank;
+    const pc = cell(1, 'g-pc');
+    const p1 = document.createElement('div'); p1.className = 'g-prog'; p1.textContent = g.Program;
+    const p2 = document.createElement('div'); p2.className = 'g-fun'; p2.textContent = g.Funder;
+    pc.append(p1, p2);
+    if (g['Why it fits / next step']) {
+      const det = document.createElement('details');
+      const sm = document.createElement('summary'); sm.textContent = 'Why it fits and next step';
+      const pp = document.createElement('p'); pp.textContent = g['Why it fits / next step'];
+      det.append(sm, pp); pc.append(det);
+    }
+    const pill = (td, v) => { const s = document.createElement('span'); s.className = 'g-pill ' + String(v).replace(/[^A-Za-z]/g, ''); s.textContent = v; td.append(s); };
+    pill(cell(2), g.Fit || '—');
+    cell(3).textContent = g['Funder status'] || '—';
+    const dt = dateOf(g['Next deadline']);
+    const dc = cell(4, 'n'); dc.textContent = dt ? fdate(dt) : (g['Funder status'] === 'Rolling' ? 'Rolling' : '—');
+    cell(5, 'n').textContent = days == null ? '—' : days;
+    cell(6).textContent = g.Amount == null ? '—' : (typeof g.Amount === 'number' ? money(g.Amount) : g.Amount);
+    pill(cell(7), consOf(g['Construction OK?']));
+    cell(8).textContent = g.Type || '—';
+    const lc = cell(9); const u = safeUrl(g.Link);
+    if (u) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open'; lc.append(a); } else lc.textContent = '—';
+  }
+});
+
+for (const el of document.querySelectorAll('#f-fit, #f-type, #f-cons, #f-sort')) {
+  el.addEventListener('change', () => { st[el.dataset.k] = el.value; dash.draw('tbl'); dash.draw('shown-count'); });
+}
+for (const el of document.querySelectorAll('#f-closed')) {
+  el.addEventListener('change', () => { st.hideClosed = el.checked; dash.draw('tbl'); dash.draw('shown-count'); });
+}
+}
+</script>
