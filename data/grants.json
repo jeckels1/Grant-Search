@@ -189,10 +189,10 @@
       "Next deadline": "2027-02-19",
       "Our stage": "Not started",
       "Amount": "Not published",
-      "Construction OK?": "Unclear; funds programs and specific projects",
+      "Construction OK?": "No for construction: funds programs and specific projects, not buildings",
       "Who applies": "Nonprofits in Dominion's SC service area",
       "Match / cost share": "None stated",
-      "Why it fits / next step": "Date is an estimate (spring 2026 deadline was Feb 20; fall was Sep 11). Confirm Dominion serves Denmark/Bamberg. Focus areas include community vitality and education.",
+      "Why it fits / next step": "Spring 2027 window estimated Jan 20 to Feb 20, 2027 (2026 ran Jan 20 to Feb 20); dates not posted yet. Use it for programs run in the center, not construction. Confirm Dominion serves Denmark/Bamberg. Focus areas include community vitality and education.",
       "Type": "Corporate",
       "Link": "https://www.dominionenergy.com/en/about/our-company/charitable-foundation",
       "Last verified": "2026-12-07"
@@ -280,6 +280,23 @@
       "Why it fits / next step": "Program ended in 2026 after its final round. Listed so nobody spends time on it.",
       "Type": "Corporate",
       "Link": "https://www.t-mobile.com/news/un-carrier/t-mobile-completes-landmark-hometown-grants-initiative-transforming-500-communities",
+      "Last verified": "2026-12-07"
+    },
+    {
+      "Rank": 16,
+      "Funder": "David, Helen and Marian Woodward Fund (Wells Fargo, trustee)",
+      "Program": "Capital improvement grants",
+      "Fit": "Low",
+      "Funder status": "Closed, next cycle expected",
+      "Next deadline": "2027-04-01",
+      "Our stage": "Not started",
+      "Amount": "Not published",
+      "Construction OK?": "Yes, capital improvements",
+      "Who applies": "Nonprofits; SC applicants eligible",
+      "Match / cost share": "None stated",
+      "Why it fits / next step": "Deadlines Apr 1 and Sep 1 each year. Most grants go to Georgia (Atlanta) organizations, so call the Wells Fargo trustee first to ask whether a Bamberg County project is competitive before writing.",
+      "Type": "Foundation",
+      "Link": "https://wellsfargo.com/private-foundations/woodward-fund-atlanta",
       "Last verified": "2026-12-07"
     }
   ]
