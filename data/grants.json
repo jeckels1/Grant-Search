@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-17",
   "tracker": "https://claude.ai/artifact/UeKBnhtKCQmYPRkJiFJo77",
   "goal": {
     "low": 200000,
@@ -315,6 +315,23 @@
       "Type": "Foundation",
       "Link": "https://savingplaces.org/action-fund-guidelines",
       "Last verified": "2026-12-14"
+    },
+    {
+      "Rank": 18,
+      "Funder": "South Carolina Arts Commission",
+      "Program": "Art of Community: Rural SC",
+      "Fit": "Low",
+      "Funder status": "Open",
+      "Next deadline": "2027-03-25",
+      "Our stage": "Not started",
+      "Amount": "Up to $5,000",
+      "Construction OK?": "Not stated; project costs for arts and cultural heritage activities",
+      "Who applies": "501(c)(3)s, local governments and libraries serving rural SC counties",
+      "Match / cost share": "Varies by county",
+      "Why it fits / next step": "Open now through Mar 25, 2027, reviewed on a rolling basis. Apply at least 5 weeks before the activity starts; activities must end by May 31, 2027. Small, but could fund a heritage or arts program at the center.",
+      "Type": "State",
+      "Link": "https://www.southcarolinaarts.com/grant/aoc/",
+      "Last verified": "2026-12-17"
     }
   ]
 }
